@@ -1,0 +1,39 @@
+{
+  "base_model": "aubmindlab/bert-base-arabertv2",
+  "fine_tuning_type": "AraBERTv2 fine-tuning (NOT training from scratch)",
+  "epochs": 5,
+  "batch_size": 16,
+  "learning_rate": 2e-05,
+  "max_length": 256,
+  "train_samples": 1109,
+  "val_samples": 238,
+  "test_samples": 238,
+  "total_samples": 1585,
+  "class_weights": [
+    0.6992433795712484,
+    1.754746835443038
+  ],
+  "val_results": {
+    "eval_loss": 0.14966675639152527,
+    "eval_accuracy": 0.9705882352941176,
+    "eval_f1": 0.9473684210526316,
+    "eval_runtime": 67.3675,
+    "eval_samples_per_second": 3.533,
+    "eval_steps_per_second": 0.223,
+    "epoch": 5.0
+  },
+  "test_accuracy": 0.9495798319327731,
+  "test_f1": 0.9104477611940298,
+  "test_classification_report": "              precision    recall  f1-score   support\n\n        Safe     0.9593    0.9706    0.9649       170\n    Phishing     0.9242    0.8971    0.9104        68\n\n    accuracy                         0.9496       238\n   macro avg     0.9418    0.9338    0.9377       238\nweighted avg     0.9493    0.9496    0.9494       238\n",
+  "labels": {
+    "0": "Safe",
+    "1": "Phishing"
+  },
+  "preprocessing": "AraBERT normalization (diacritics, hamza, alef, tatweel)",
+  "data_sources": {
+    "kaggle_1250": "1157",
+    "apec_phishing": "150",
+    "apec_legit": "148",
+    "inline_curated": "130"
+  }
+}

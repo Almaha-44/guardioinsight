@@ -1,0 +1,18 @@
+# Network Monitor Models Directory
+
+This directory stores K-Means clustering models for network anomaly detection.
+
+## Files:
+- `kmeans_model.pkl` - K-Means clustering model (auto-generated)
+- `scaler.pkl` - Feature scaler for normalization (auto-generated)
+
+## How to generate:
+Models are automatically generated when you establish baseline:
+```bash
+POST /api/network/kmeans/baseline
+```
+
+Or run the test script:
+```bash
+python test_new_features.py
+```

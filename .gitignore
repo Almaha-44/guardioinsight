@@ -1,0 +1,95 @@
+# ============================================
+# Guardio Insight — .gitignore
+# ============================================
+
+# ── Python ───────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ── Virtual Environment ─────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Environment Variables ────────────────────
+.env
+.env.local
+.env.*.local
+# keep .env.example as reference
+!.env.example
+
+# ── Database ─────────────────────────────────
+instance/
+*.db
+*.sqlite3
+
+# ── Logs ─────────────────────────────────────
+logs/
+*.log
+
+# ── ML Models (LARGE files only) ─────────────
+# BERT models (~1.8 GB) — download via: python original_sources/download_all.py
+backend/ml_models/text_detector/bert_english/
+backend/ml_models/arabic_detector/model.safetensors
+# XGBoost + K-Means + scalers are small (<2 MB) — tracked in Git
+# Backup versions are excluded
+backend/ml_models/url_detector/backup/
+
+# ── Datasets (small ~3.4 MB — tracked in Git) ──
+# No exclusions needed — all datasets are included
+
+# ── Original Sources ─────────────────────────
+# Pre-trained models are large — download via script
+original_sources/models/
+
+# ── Node.js / Frontend ──────────────────────
+node_modules/
+dist/
+.cache/
+
+# ── IDE / Editor ─────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ── OS ───────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.DS_Store?
+._*
+
+# ── Testing / Coverage ──────────────────────
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+
+# ── Build / Distribution ────────────────────
+build/
+develop-eggs/
+sdist/
+wheels/
+
+# ── Temporary / Generated ───────────────────
+_pack_models.py
+guardio_models.zip

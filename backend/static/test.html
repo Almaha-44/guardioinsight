@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardio Insight - API Test | اختبار الواجهة البرمجية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background: white;
+            border: 2px solid #ddd;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .result pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 12px;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .success {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .error {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status-200 { background: #28a745; color: white; }
+        .status-201 { background: #17a2b8; color: white; }
+        .status-400 { background: #ffc107; color: black; }
+        .status-404 { background: #dc3545; color: white; }
+        .status-500 { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Guardio Insight</h1>
+        <p class="subtitle">اختبار الواجهة البرمجية | API Testing Interface</p>
+        
+        <!-- Test 1: Health Check -->
+        <div class="test-section">
+            <h2>1️⃣ فحص الصحة | Health Check</h2>
+            <button onclick="testHealth()">اختبار | Test</button>
+            <div id="health-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Test 2: URL Analysis -->
+        <div class="test-section">
+            <h2>2️⃣ تحليل الرابط | URL Analysis</h2>
+            <input type="text" id="url-input" placeholder="أدخل الرابط | Enter URL" value="https://www.google.com">
+            <button onclick="analyzeURL()">تحليل | Analyze</button>
+            <button onclick="analyzePhishing()">اختبار رابط احتيالي | Test Phishing URL</button>
+            <div id="url-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Test 3: Register -->
+        <div class="test-section">
+            <h2>3️⃣ تسجيل مستخدم جديد | User Registration</h2>
+            <input type="text" id="reg-username" placeholder="اسم المستخدم | Username" value="testuser2">
+            <input type="email" id="reg-email" placeholder="البريد الإلكتروني | Email" value="test2@example.com">
+            <input type="password" id="reg-password" placeholder="كلمة المرور | Password" value="Test@123">
+            <button onclick="register()">تسجيل | Register</button>
+            <div id="register-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Test 4: Login -->
+        <div class="test-section">
+            <h2>4️⃣ تسجيل الدخول | Login</h2>
+            <input type="email" id="login-email" placeholder="البريد الإلكتروني | Email" value="test@example.com">
+            <input type="password" id="login-password" placeholder="كلمة المرور | Password" value="Test@123">
+            <button onclick="login()">دخول | Login</button>
+            <div id="login-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Test 5: Get Current User -->
+        <div class="test-section">
+            <h2>5️⃣ معلومات المستخدم الحالي | Current User Info</h2>
+            <button onclick="getCurrentUser()">عرض المعلومات | Get Info</button>
+            <div id="user-result" class="result" style="display:none;"></div>
+        </div>
+    </div>
+    
+    <script>
+        let accessToken = null;
+        const API_BASE = 'http://127.0.0.1:5000';
+        
+        function showResult(elementId, data, status) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            
+            let statusClass = 'status-' + status;
+            let resultClass = (status >= 200 && status < 300) ? 'success' : 'error';
+            
+            element.className = 'result ' + resultClass;
+            element.innerHTML = `
+                <span class="${statusClass} status">Status: ${status}</span>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+        }
+        
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/api/health`);
+                const data = await response.json();
+                showResult('health-result', data, response.status);
+            } catch (error) {
+                showResult('health-result', { error: error.message }, 500);
+            }
+        }
+        
+        async function analyzeURL() {
+            const url = document.getElementById('url-input').value;
+            try {
+                const response = await fetch(`${API_BASE}/api/url/analyze`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+                const data = await response.json();
+                showResult('url-result', data, response.status);
+            } catch (error) {
+                showResult('url-result', { error: error.message }, 500);
+            }
+        }
+        
+        async function analyzePhishing() {
+            document.getElementById('url-input').value = 'http://paypal-secure-login.tk/verify';
+            await analyzeURL();
+        }
+        
+        async function register() {
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, email, password })
+                });
+                const data = await response.json();
+                showResult('register-result', data, response.status);
+            } catch (error) {
+                showResult('register-result', { error: error.message }, 500);
+            }
+        }
+        
+        async function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+                
+                if (response.ok && data.access_token) {
+                    accessToken = data.access_token;
+                    data._note = '✅ Token saved! You can now use authenticated endpoints.';
+                }
+                
+                showResult('login-result', data, response.status);
+            } catch (error) {
+                showResult('login-result', { error: error.message }, 500);
+            }
+        }
+        
+        async function getCurrentUser() {
+            if (!accessToken) {
+                showResult('user-result', { error: 'Please login first!' }, 401);
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/me`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+                const data = await response.json();
+                showResult('user-result', data, response.status);
+            } catch (error) {
+                showResult('user-result', { error: error.message }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

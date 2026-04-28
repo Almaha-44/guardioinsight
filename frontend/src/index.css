@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* TailwindCSS v4: تفعيل الوضع الليلي المبني على class بدل media query */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Custom Styles */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  body[dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+  }
+}
+
+/* Smooth animations */
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
